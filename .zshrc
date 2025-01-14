@@ -3,11 +3,11 @@
 #zmodload zsh/datetime
 #setopt PROMPT_SUBST
 #PS4='+$EPOCHREALTIME %N:%i> '
-
+#
 #logfile=$(mktemp zsh_profile.XXXXXXXX)
 #echo "Logging to $logfile"
 #exec 3>&2 2>$logfile
-
+#
 #setopt XTRACE
 ###################################################
 #########  Aliases and functions ##################
@@ -65,7 +65,7 @@ function b64d() {
     echo -n "$1" | base64 -d
 }
 
-alias ls='exa'
+alias ls='eza'
 alias ll='ls -ahlF'
 alias la='ls -A'
 alias l='ll -CFh'
@@ -107,20 +107,22 @@ SAVEHIST=100000
 setopt share_history
 setopt histignoredups
 export LANG=en_US.UTF-8
-
+export HOMEBREW_PREFIX=/opt/homebrew
+export PATH=$PATH:$HOMEBREW_PREFIX/share
+export PATH=$PATH:$HOMEBREW_PREFIX/bin
 export GOPATH=$HOME/work/go
 export PATH=$PATH:$HOME/bin
 export PATH=$PATH:$(go env GOPATH)/bin
 export PATH=$PATH:$HOME/caddy
 export PATH=$PATH:$HOME/ngrok
 export PATH=$PATH:$HOME/work/scripts
+export PATH=$PATH:$HOME/scripts
 export PATH=$PATH:$HOME/dev/flutter/bin/
 export ANDROID_HOME=$HOME/Library/Android/sdk/
 export PATH=${PATH}:$HOME/Library/Android/sdk/tools
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/openjdk.jdk/Contents/Home
-export PATH=$PATH:$HOMEBREW_PREFIX/bin
-export PATH=$PATH:$HOMEBREW_PREFIX/share
 export GPG_TTY=$(tty)
+export PATH=$PATH:$HOME/.gem/ruby/2.6.0/bin
 
 # Avoid printing % at the end of partial lines
 PROMPT_EOL_MARK=''
@@ -128,17 +130,19 @@ PROMPT_EOL_MARK=''
 # Case insensitive completions
 autoload -Uz compinit && compinit
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
-
+autoload bashcompinit
+bashcompinit
+eval $(brew shellenv)
 # Credentials
-if [ -f "/Users/yaron/.credentials" ]; then
-    source /Users/yaron/.credentials
+if [ -f "/Users/yaron.schwimmer/.credentials" ]; then
+    source /Users/yaron.schwimmer/.credentials
 fi
 
 
 eval "$(fnm env --use-on-cd)"
 
 fpath=(~/.zsh/completion $fpath)
-autoload -Uz compinit
+#autoload -Uz compinit
 for dump in ~/.zcompdump(N.mh+24); do
     compinit
 done
@@ -153,7 +157,7 @@ if [ -f '/Users/yaron/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/yaron/goo
 if [ -f '/Users/yaron/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/yaron/google-cloud-sdk/completion.zsh.inc'; fi
 
 export PATH="/usr/local/opt/binutils/bin:$PATH"
-
+eval "$(direnv hook zsh)"
 # Antigen
 source $HOMEBREW_PREFIX/share/antigen/antigen.zsh
 antigen init ~/.antigenrc
@@ -161,5 +165,15 @@ antigen init ~/.antigenrc
 # starship prompt
 eval "$(starship init zsh)"
 
+#spaceship prompt
+#source $(brew --prefix)/opt/spaceship/spaceship.zsh
 #unsetopt XTRACE
 #exec 2>&3 3>&-
+
+#alias t=/usr/local/bin/tenvctl
+#source <(t comp)
+alias t=/usr/local/bin/tenvctl
+source <(t comp)
+
+# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
+export PATH="$PATH:$HOME/.rvm/bin"

@@ -1,0 +1,5 @@
+theme = Dracula+
+
+font-family = "FiraCode Nerd Font Mono"
+font-thicken
+mouse-scroll-multiplier = "0.3"

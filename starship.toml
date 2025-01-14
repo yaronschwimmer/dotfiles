@@ -1,4 +1,4 @@
-command_timeout = 2000
+command_timeout = 100
 
 add_newline = false
 
@@ -51,6 +51,7 @@ disabled = true
 
 [dotnet]
 format = '\[[$symbol($version)(🎯 $tfm)]($style)\]'
+disabled = true
 
 [elixir]
 format = '\[[$symbol($version \(OTP $otp_version\))]($style)\]'
@@ -69,6 +70,7 @@ disabled = true
 format = '\[[$symbol$branch]($style)\]'
 symbol = " "
 style = '#b942f5'
+truncation_length = 30
 
 [git_status]
 format = '([\[$all_status$ahead_behind\]]($style))'
@@ -165,6 +167,7 @@ format = '\[[$symbol($version)]($style)\]'
 [ruby]
 format = '\[[$symbol($version)]($style)\]'
 symbol = " "
+detect_variables = []
 
 [rust]
 format = '\[[$symbol($version)]($style)\]'

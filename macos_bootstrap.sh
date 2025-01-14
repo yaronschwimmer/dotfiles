@@ -44,7 +44,7 @@ PACKAGES=(
     bat
     ctags
     curl
-    exa
+    eza
     fd
     git
     git-extras
@@ -68,6 +68,7 @@ PACKAGES=(
     fnm
     starship
     antigen
+    ghostty
 )
 
 echo "Installing packages..."

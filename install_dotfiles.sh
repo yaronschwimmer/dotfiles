@@ -42,4 +42,6 @@ echo 'source ~/.vimrc' > ~/.config/nvim/init.vim
 mkdir -p ~/.config
 ln -s $dir/starship.toml ~/.config/starship.toml
 
+# ghostty
+ln -s $dir/ghostty_config.txt $HOME/Library/Application\ Support/com.mitchellh.ghostty/config
 
