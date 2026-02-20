@@ -1,3 +1,10 @@
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
 # zshrc profiling. https://esham.io/2018/02/zsh-profiling
 #
 #zmodload zsh/datetime
@@ -162,18 +169,5 @@ eval "$(direnv hook zsh)"
 source $HOMEBREW_PREFIX/share/antigen/antigen.zsh
 antigen init ~/.antigenrc
 
-# starship prompt
-eval "$(starship init zsh)"
-
-#spaceship prompt
-#source $(brew --prefix)/opt/spaceship/spaceship.zsh
-#unsetopt XTRACE
-#exec 2>&3 3>&-
-
-#alias t=/usr/local/bin/tenvctl
-#source <(t comp)
-alias t=/usr/local/bin/tenvctl
-source <(t comp)
-
-# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
-export PATH="$PATH:$HOME/.rvm/bin"
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

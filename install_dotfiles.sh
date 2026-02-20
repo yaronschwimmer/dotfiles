@@ -8,7 +8,7 @@
 
 dir=~/dotfiles                    # dotfiles directory
 olddir=~/dotfiles_old             # old dotfiles backup directory
-files=".gitconfig .vimrc .zshrc .hammerspoon .antigenrc"    # list of files/folders to symlink in homedir
+files=".gitconfig .vimrc .zshrc .hammerspoon .antigenrc .p10k.zsh"    # list of files/folders to symlink in homedir
 
 ##########
 
@@ -37,11 +37,4 @@ curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
 # neovim config
 mkdir -p ~/.config/nvim
 echo 'source ~/.vimrc' > ~/.config/nvim/init.vim
-
-# starship
-mkdir -p ~/.config
-ln -s $dir/starship.toml ~/.config/starship.toml
-
-# ghostty
-ln -s $dir/ghostty_config.txt $HOME/Library/Application\ Support/com.mitchellh.ghostty/config
 
