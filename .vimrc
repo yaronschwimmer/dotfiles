@@ -31,6 +31,7 @@ Plug 'townk/vim-autoclose'
 "Plug 'Valloric/YouCompleteMe'
 Plug 'airblade/vim-gitgutter'
 Plug 'prettier/vim-prettier', { 'do': 'npm install' }
+Plug 'dracula/vim', { 'as': 'dracula' }
 call plug#end()
 
 syntax on
@@ -172,7 +173,7 @@ if has("gui_running")
     "color slate
 endif
 
-colo darkZ
+colo dracula
 
 let g:neoformat_enabled_javascript = ['prettier']
 let g:ale_linters = {
